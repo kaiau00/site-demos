@@ -1,0 +1,141 @@
+/* ---------- Body chapter: pinned horizontal services ---------- */
+.body-sec { background: var(--bone); color: var(--ink); }
+.body-sec .chapter__title { font-size: clamp(46px, 6.4vw, 104px); margin-bottom: 0; }
+.body-sec .chapter__title em { color: var(--emerald); }
+.body-sec .chapter__lead { color: #3b3833; margin: 0; }
+
+.body-sec__pin {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  gap: clamp(24px, 4vh, 48px);
+  padding: clamp(90px, 11vh, 120px) 0 clamp(28px, 4vh, 44px);
+}
+.body-sec__head { display: grid; grid-template-columns: auto 1fr; align-items: end; column-gap: clamp(30px, 5vw, 80px); }
+.body-sec__head .eyebrow { grid-column: 1 / -1; }
+.body-sec__head .chapter__lead { max-width: 440px; justify-self: end; font-size: clamp(18px, 1.4vw, 22px); }
+
+.body-sec__viewport { overflow: hidden; }
+.body-sec__track {
+  display: flex; gap: clamp(16px, 1.8vw, 26px);
+  width: max-content;
+  padding-inline: var(--gutter);
+  will-change: transform;
+}
+
+.svc-card {
+  flex: none;
+  width: clamp(290px, 27vw, 390px);
+  height: clamp(440px, 58vh, 540px);
+  display: flex; flex-direction: column;
+  border-radius: var(--radius);
+  background: #faf7f2;
+  border: 1px solid rgba(11, 11, 10, .08);
+  overflow: hidden;
+  transition: box-shadow .6s var(--ease), transform .6s var(--ease);
+}
+.svc-card:hover { box-shadow: 0 30px 60px -30px rgba(15, 74, 56, .45); }
+.svc-card__art {
+  flex: 0 0 38%;
+  display: grid; place-items: center;
+  background: radial-gradient(90% 90% at 50% 100%, rgba(95, 176, 143, .18), transparent 70%), var(--bone-2);
+  border-bottom: 1px solid rgba(11, 11, 10, .06);
+}
+.svc-card__art .art { width: 72%; height: auto; overflow: visible; }
+.svc-card__body { padding: 24px 26px 26px; display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+.svc-card__num { font: italic 500 16px/1 var(--serif); color: var(--emerald); margin-bottom: 8px; }
+.svc-card h3 { font: 500 clamp(28px, 2.3vw, 34px)/1.05 var(--serif); margin-bottom: 14px; }
+.svc-card p { font-size: 14px; line-height: 1.55; color: #4a463f; margin-bottom: 10px; }
+.svc-card .note { margin-top: auto; margin-bottom: 0; font-size: 12.5px; }
+
+.svc-card--cta {
+  justify-content: flex-end; gap: 14px;
+  padding: 32px; text-decoration: none;
+  background: var(--ink); color: var(--bone);
+  border-color: var(--ink);
+}
+.svc-card--cta .eyebrow { color: var(--mint); margin: 0; }
+.svc-card--cta strong { font: 500 40px/1.05 var(--serif); }
+.svc-card__arrow { font-size: 40px; color: var(--mint); transition: transform .5s var(--ease); }
+.svc-card--cta:hover .svc-card__arrow { transform: translateX(10px); }
+
+.body-sec__foot { display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; }
+.body-sec__progress { flex: 0 0 200px; height: 2px; margin: 0; background: rgba(11, 11, 10, .12); border-radius: 2px; overflow: hidden; }
+.body-sec__progress span { display: block; height: 100%; background: var(--emerald); transform: scaleX(0); transform-origin: left; }
+.body-sec__records { margin: 0; font-size: 13px; color: var(--stone); max-width: 560px; }
+.body-sec__records strong { color: var(--ink); }
+
+@media (max-width: 899px) {
+  .body-sec__head { grid-template-columns: 1fr; row-gap: 18px; }
+  .body-sec__head .chapter__lead { justify-self: start; }
+  .body-sec__viewport { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .body-sec__viewport::-webkit-scrollbar { display: none; }
+  .svc-card { scroll-snap-align: center; width: 80vw; height: auto; min-height: 470px; }
+}
+
+/* ---------- Service art (pure CSS loops) ---------- */
+.art { --line: var(--ink); --accent: var(--mint); }
+.art * { vector-effect: non-scaling-stroke; }
+
+/* Massage: rolling waves */
+.art-massage path { fill: none; stroke: var(--line); stroke-width: 1.6; stroke-linecap: round; }
+.art-massage .wave--2 path { stroke: var(--accent); stroke-width: 2.2; }
+.art-massage .wave { animation: wave 6s linear infinite; }
+.art-massage .wave--2 { animation-duration: 4.5s; }
+.art-massage .wave--3 { animation-duration: 8s; opacity: .5; }
+@keyframes wave { to { transform: translateX(-100px); } }
+
+/* Hot stone: glowing stack with rising heat */
+.art-hotstone .glow { transform-box: fill-box; transform-origin: center; animation: glow 4s ease-in-out infinite; }
+@keyframes glow { 50% { opacity: .55; transform: scale(.9); } }
+.art-hotstone .stone { transform-box: fill-box; transform-origin: center; animation: settle 5s ease-in-out infinite; }
+.art-hotstone .stone--2 { animation-delay: -.6s; }
+.art-hotstone .stone--3 { animation-delay: -1.2s; }
+@keyframes settle { 50% { transform: translateY(-3px); } }
+.art-hotstone .heat { fill: none; stroke: var(--warm); stroke-width: 1.8; stroke-linecap: round; opacity: 0; animation: heat 3.2s ease-out infinite; }
+.art-hotstone .heat--2 { animation-delay: 1s; }
+.art-hotstone .heat--3 { animation-delay: 2s; }
+@keyframes heat { 0% { opacity: 0; transform: translateY(8px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-14px); } }
+
+/* Lymphatic: fluid flowing along channels */
+.art-lymph .flow { fill: none; stroke: var(--line); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 2 10; animation: flow 3s linear infinite; }
+.art-lymph .flow--2 { stroke: var(--accent); stroke-width: 2.4; animation-duration: 2.2s; }
+.art-lymph .flow--3 { opacity: .55; animation-duration: 4s; }
+@keyframes flow { to { stroke-dashoffset: -120; } }
+.art-lymph .node { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
+.art-lymph .node:nth-of-type(2) { animation-delay: .4s; }
+.art-lymph .node:nth-of-type(3) { animation-delay: .8s; }
+@keyframes pulse { 50% { transform: scale(1.7); opacity: .6; } }
+
+/* Cupping: soft suction circles */
+.art-cupping circle { fill: none; stroke: var(--line); stroke-width: 1.6; }
+.art-cupping .inner { fill: var(--accent); fill-opacity: .25; stroke: var(--accent); }
+.art-cupping .cup { transform-box: fill-box; transform-origin: center; animation: suction 3.6s ease-in-out infinite; }
+.art-cupping .cup--2 { animation-delay: -.9s; }
+.art-cupping .cup--3 { animation-delay: -1.8s; }
+.art-cupping .cup--4 { animation-delay: -2.7s; }
+@keyframes suction { 50% { transform: scale(.88); } }
+
+/* Shockwave: rings rippling out */
+.art-shockwave .ring { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ripple 3s cubic-bezier(.2, .7, .3, 1) infinite; }
+.art-shockwave .ring--2 { animation-delay: 1s; stroke: var(--line); stroke-width: 1.4; }
+.art-shockwave .ring--3 { animation-delay: 2s; }
+@keyframes ripple { 0% { transform: scale(.05); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+.art-shockwave .core { fill: var(--line); }
+
+/* Stretching: a band lengthening */
+.art-stretching .track { stroke: rgba(11, 11, 10, .12); stroke-width: 1.5; stroke-dasharray: 3 6; }
+.art-stretching .band { stroke: var(--line); stroke-width: 3; stroke-linecap: round; transform-box: fill-box; transform-origin: center; animation: stretch 3.4s ease-in-out infinite; }
+.art-stretching .end { fill: var(--accent); animation: reach 3.4s ease-in-out infinite; }
+.art-stretching .end--l { --dir: 1; }
+.art-stretching .end--r { --dir: -1; }
+@keyframes stretch { 0%, 100% { transform: scaleX(.45); } 50% { transform: scaleX(1); } }
+@keyframes reach { 0%, 100% { transform: translateX(calc(var(--dir) * 44px)); } 50% { transform: translateX(0); } }
+
+/* TMJ: jaw gently opening and releasing */
+.art-tmj .jaw { fill: none; stroke: var(--line); stroke-width: 2; stroke-linecap: round; transform-origin: 40px 70px; }
+.art-tmj .jaw--upper { animation: jaw-up 3.6s ease-in-out infinite; }
+.art-tmj .jaw--lower { stroke: var(--accent); stroke-width: 2.6; animation: jaw-down 3.6s ease-in-out infinite; }
+@keyframes jaw-up { 50% { transform: rotate(-7deg); } }
+@keyframes jaw-down { 50% { transform: rotate(9deg); } }
+.art-tmj .hinge { fill: var(--accent); }
+.art-tmj .spark { fill: var(--line); transform-box: fill-box; transform-origin: center; animation: pulse 3.6s ease-in-out infinite; }

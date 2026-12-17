@@ -1,0 +1,96 @@
+/* ---------- Reviews: sliding card carousel ---------- */
+.reviews {
+  padding: clamp(80px, 10vw, 150px) 0 clamp(70px, 8vw, 120px);
+  background: var(--ink);
+  border-top: 1px solid rgba(243, 238, 230, .08);
+  overflow: hidden;
+}
+.reviews__head {
+  display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px;
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+.reviews__eyebrow span { color: var(--mint); letter-spacing: .12em; margin-right: 8px; }
+.reviews__title { font: 500 clamp(48px, 7vw, 104px)/.95 var(--serif); letter-spacing: -.02em; }
+.reviews__title em { color: var(--mint); }
+.reviews__controls { display: flex; gap: 12px; }
+
+.reviews__viewport {
+  outline: none;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.reviews__viewport:active { cursor: grabbing; }
+.reviews__viewport:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
+
+/* Left edge lines up with the page container; cards run off the right edge. */
+.reviews__track {
+  display: flex; align-items: stretch;
+  gap: clamp(14px, 1.6vw, 24px);
+  width: max-content;
+  padding-inline: max(var(--gutter), calc((100vw - 1240px) / 2 + var(--gutter)));
+  will-change: transform; /* moved every frame by js/reviews.js */
+}
+
+.rcard {
+  flex: none;
+  width: clamp(290px, 33vw, 460px);
+  margin: 0;
+  display: flex; flex-direction: column;
+  padding: clamp(26px, 2.6vw, 38px);
+  border-radius: 24px;
+  background: linear-gradient(165deg, rgba(243, 238, 230, .07), rgba(243, 238, 230, .02));
+  border: 1px solid rgba(243, 238, 230, .1);
+  transition: border-color .5s, transform .6s var(--ease);
+}
+.rcard:hover { border-color: rgba(95, 176, 143, .5); transform: translateY(-4px); }
+.rcard__stars { margin: 0 0 18px; color: var(--mint); letter-spacing: .14em; font-size: 15px; }
+.rcard blockquote { margin: 0 0 28px; flex: 1; }
+.rcard blockquote p {
+  margin: 0;
+  font: 400 clamp(20px, 1.6vw, 24px)/1.42 var(--serif);
+  color: rgba(243, 238, 230, .92);
+}
+.rcard blockquote p::before { content: '“'; color: var(--mint); }
+.rcard blockquote p::after { content: '”'; color: var(--mint); }
+.rcard figcaption { display: flex; align-items: center; gap: 14px; padding-top: 20px; border-top: 1px solid rgba(243, 238, 230, .1); }
+.rcard__avatar {
+  width: 40px; height: 40px; border-radius: 50%; flex: none;
+  display: grid; place-items: center;
+  background: var(--emerald); color: var(--mint-2);
+  font: italic 500 20px/1 var(--serif);
+}
+.rcard figcaption strong { display: block; font-size: 15px; }
+.rcard figcaption small { display: block; font-size: 12px; color: rgba(243, 238, 230, .5); margin-top: 2px; }
+
+/* Rating summary card */
+.rcard--summary {
+  background: var(--bone); color: var(--ink); border-color: var(--bone);
+}
+.rcard--summary:hover { border-color: var(--bone); }
+.rcard__label { margin: 0 0 6px; font: 600 11px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--stone); }
+.rcard__score { margin: 0; font: 500 clamp(88px, 9vw, 128px)/.9 var(--serif); letter-spacing: -.03em; }
+.rcard__stars--lg { color: var(--emerald); font-size: 22px; margin: 10px 0 6px; }
+.rcard__count { margin: 0 0 26px; font-size: 14px; color: var(--stone); }
+.rcard__breakdown { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 12px; flex: 1; align-content: start; }
+.rcard__breakdown li { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; }
+.rcard__breakdown .rcard__stars { margin: 0; font-size: 12px; color: var(--emerald); }
+.rcard__bar { height: 4px; border-radius: 4px; background: rgba(11, 11, 10, .1); overflow: hidden; }
+.rcard__bar i { display: block; height: 100%; width: 100%; background: var(--mint); }
+.rcard__link { color: var(--emerald); }
+
+/* Dots: which card is at the left edge */
+.reviews__dots { display: flex; gap: 10px; margin-top: 36px; }
+.reviews__dots button {
+  position: relative; overflow: hidden;
+  width: 28px; height: 4px; padding: 0; border: 0; border-radius: 4px;
+  background: rgba(243, 238, 230, .2);
+  transition: width .5s var(--ease), background .4s;
+}
+.reviews__dots button::before { content: ''; position: absolute; inset: -10px 0; } /* bigger tap target */
+.reviews__dots button[aria-selected='true'] { width: 54px; background: var(--mint); }
+@media (max-width: 700px) {
+  .rcard { width: 84vw; }
+  .reviews__controls { display: none; }
+}

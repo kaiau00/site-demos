@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReeSpect Wellness · Website concepts by Au Designs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #0d0d0c; --bone: #f6f2eb; --mint: #5fb08f; --emerald: #0f4d3a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 48px 20px; background: var(--ink); color: #fff; font: 400 16px/1.6 'Manrope', system-ui, sans-serif; }
+    main { width: 100%; max-width: 920px; }
+    img.logo { display: block; width: 220px; height: auto; margin: 0 auto 28px; }
+    h1 { margin: 0 0 10px; text-align: center; font: 500 clamp(34px, 5vw, 52px)/1.1 'Cormorant Garamond', Georgia, serif; }
+    .lead { margin: 0 auto 40px; max-width: 560px; text-align: center; color: rgba(255,255,255,.7); }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    a.card { display: flex; flex-direction: column; gap: 10px; padding: 32px 30px; border-radius: 20px; text-decoration: none; color: inherit; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); transition: border-color .2s, transform .2s; }
+    a.card:hover, a.card:focus-visible { border-color: var(--mint); transform: translateY(-3px); outline: none; }
+    .tag { font: 700 12px/1 'Manrope', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--mint); }
+    .card h2 { margin: 0; font: 500 34px/1.1 'Cormorant Garamond', Georgia, serif; }
+    .card p { margin: 0; color: rgba(255,255,255,.7); font-size: 15px; }
+    .go { margin-top: 8px; font-weight: 700; color: var(--mint); }
+    footer { margin-top: 40px; text-align: center; font-size: 13px; color: rgba(255,255,255,.45); }
+    @media (max-width: 680px) { .choices { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="premium/assets/logo.svg" alt="ReeSpect Wellness" width="971" height="500">
+    <h1>Two website concepts</h1>
+    <p class="lead">Mockups for ReeSpect Wellness, built from your Vagaro and My Salon Suite pages. Pick one to explore.</p>
+    <div class="choices">
+      <a class="card" href="premium/">
+        <span class="tag">Concept A · Premium</span>
+        <h2>The immersive experience</h2>
+        <p>One flowing page with scroll animations: your logo drawn in, the mind, body &amp; soul journey, a path-finder, and rotating reviews.</p>
+        <span class="go">View premium →</span>
+      </a>
+      <a class="card" href="basic/">
+        <span class="tag">Concept B · Basic</span>
+        <h2>Clean &amp; room to grow</h2>
+        <p>A simple five-page site with space to tell more of your story, describe each service, and add your products.</p>
+        <span class="go">View basic →</span>
+      </a>
+    </div>
+    <footer>Site concepts by Au Designs</footer>
+  </main>
+</body>
+</html>

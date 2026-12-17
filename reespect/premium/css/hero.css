@@ -1,0 +1,112 @@
+/* ---------- Hero: split black / bone, echoing Ree's split cap and hoodie ---------- */
+
+.hero {
+  --seam: 50;
+  position: relative;
+  height: 100vh; height: 100svh; min-height: 660px;
+  background: var(--bone);
+  color: var(--bone);
+  overflow: hidden;
+}
+
+/* Black half. --seam is the % of the screen still bone on the right; GSAP sweeps it to 0. */
+.hero__dark {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(60% 50% at 30% 40%, rgba(15, 74, 56, .35), transparent 70%),
+    var(--ink);
+  clip-path: inset(0 calc(var(--seam) * 1%) 0 0);
+}
+
+/* No z-index / opacity / transform here: text must blend against .hero__dark. */
+.hero__inner {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 29vw) 1fr;
+  align-items: center;
+  gap: clamp(24px, 3.4vw, 56px);
+  padding: 110px var(--gutter) 96px;
+}
+
+.hero__logo { justify-self: center; width: min(100%, 440px); }
+.hero__logo img, .hero__logo svg { width: 100%; height: auto; }
+.hero__logo .logo-strokes path { stroke-width: 26; stroke-linecap: round; stroke-linejoin: round; }
+
+.hero__portrait { margin: 0; justify-self: center; width: 100%; max-width: calc(70vh * .76); }
+.hero__portrait-frame {
+  aspect-ratio: 1001 / 1316;
+  border-radius: 999px 999px 26px 26px;
+  overflow: hidden;
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .55);
+  background: var(--ink-3);
+}
+.hero__portrait img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 40%; }
+
+.hero__copy { max-width: 460px; }
+.hero__eyebrow,
+.hero__mission,
+.hero__sub,
+.hero__status,
+.hero__scroll { mix-blend-mode: difference; color: var(--bone); }
+.hero__mission {
+  font: 500 clamp(30px, 2.85vw, 50px)/1.08 var(--serif);
+  letter-spacing: -.005em;
+  margin-bottom: 22px;
+}
+.hero__sub { font: italic 400 clamp(19px, 1.5vw, 23px)/1.35 var(--serif); margin-bottom: 30px; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero__actions .btn--ghost { mix-blend-mode: difference; color: var(--bone); }
+
+.hero__status {
+  position: absolute; left: var(--gutter); bottom: 34px;
+  display: flex; align-items: center; gap: 10px;
+  font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+}
+.hero__scroll {
+  position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font: 600 10px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase;
+}
+.hero__scroll i { width: 1px; height: 42px; background: currentColor; transform-origin: top; animation: scroll-cue 2.4s var(--ease) infinite; }
+@keyframes scroll-cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+@media (max-width: 899px) {
+  .hero { height: auto; min-height: 100svh; }
+  .hero__dark { clip-path: inset(0 0 calc(var(--seam) * 1%) 0); }
+  .hero__inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 22px;
+    padding: 88px var(--gutter) 110px;
+  }
+  .hero__logo { width: min(68vw, 320px); }
+  .hero__portrait { width: min(58vw, 260px); }
+  .hero__copy { max-width: 520px; }
+  .hero__actions { justify-content: center; }
+  .hero__status { left: 0; right: 0; justify-content: center; bottom: 60px; }
+  .hero__scroll { display: none; }
+}
+
+/* ---------- Stats strip ---------- */
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--ink);
+  border-top: 1px solid rgba(243, 238, 230, .08);
+  border-bottom: 1px solid rgba(243, 238, 230, .08);
+}
+.stats__item {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: clamp(36px, 5vw, 64px) 12px;
+  text-align: center;
+}
+.stats__item + .stats__item { border-left: 1px solid rgba(243, 238, 230, .08); }
+.stats strong { font: 500 clamp(44px, 5.6vw, 84px)/1 var(--serif); display: flex; align-items: baseline; gap: 4px; }
+.stats strong em { font-style: normal; color: var(--mint); font-size: .5em; }
+.stats__item > span { font: 600 11px/1.3 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: rgba(243, 238, 230, .6); }
+@media (max-width: 700px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stats__item:nth-child(3) { border-left: 0; }
+  .stats__item:nth-child(n + 3) { border-top: 1px solid rgba(243, 238, 230, .08); }
+}
