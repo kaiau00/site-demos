@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fill Your Tin Day · Em’s Classic Barbershop</title>
+  <meta name="description" content="A free monthly Pokémon card day at Em’s Classic Barbershop in Centennial, Colorado. Grab a tin, fill it with anything you’d like. All ages welcome.">
+  <meta name="theme-color" content="#1b63d8">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:ital,wght@0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/frames.css">
+  <link rel="stylesheet" href="css/visit.css">
+  <link rel="stylesheet" href="css/tin.css">
+  <script>
+    document.documentElement.classList.add('js', matchMedia('(prefers-reduced-motion: reduce)').matches ? 'static' : 'motion');
+  </script>
+</head>
+<body class="tin-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="tnav">
+  <a class="tnav__back" href="index.html"><span aria-hidden="true">←</span> Back to the barbershop</a>
+  <a class="pop pop--sm" href="#when">Next date</a>
+</header>
+
+<main id="main">
+  <section class="burst" data-burst-hero>
+    <div class="burst__rays" aria-hidden="true"></div>
+    <div class="burst__copy">
+      <p class="burst__who" data-in>Em’s Classic Barbershop presents</p>
+      <h1 data-in>Fill Your<br>Tin Day</h1>
+      <p class="burst__lede" data-in>A free Pokémon card day in a barbershop. Grab a tin, fill it with anything you’d like, and take it home.</p>
+      <p class="burst__date" data-in data-next-line>Saturday, January 16, 11am to 5pm</p>
+      <div class="burst__cta" data-in>
+        <a class="pop" href="#play">Fill a tin</a>
+        <a class="pop pop--white" href="#when">Save the date</a>
+      </div>
+    </div>
+    <div class="fan" data-fan aria-hidden="true">
+      <div class="fan__cards">
+        <span class="fan__slot"><span class="holo" data-holo><span class="holo__face" data-card="bulk"></span></span></span>
+        <span class="fan__slot"><span class="holo" data-holo><span class="holo__face" data-card="trade"></span></span></span>
+        <span class="fan__slot"><span class="holo" data-holo><span class="holo__face" data-card="winston"></span></span></span>
+        <span class="fan__slot"><span class="holo" data-holo><span class="holo__face" data-card="free"></span></span></span>
+        <span class="fan__slot"><span class="holo" data-holo><span class="holo__face" data-card="raffle"></span></span></span>
+      </div>
+      <svg class="fan__tin" viewBox="0 0 420 220"><use href="#tin-front"/></svg>
+      <p class="sticker" data-sticker>Everything<br>is free!!</p>
+    </div>
+  </section>
+
+  <section class="play" id="play" aria-labelledby="play-h">
+    <div class="wrap play__head">
+      <h2 id="play-h">Go on, fill it</h2>
+      <p><span class="if-mouse">Drag a card into the tin, or click it,</span><span class="if-touch">Tap a card to drop it in the tin</span> and see what the day is about.</p>
+    </div>
+    <div class="table wrap" data-table>
+      <div class="table__cards" data-table-cards></div>
+      <div class="table__tin" data-tin>
+        <svg class="table__lid" data-lid viewBox="0 0 420 70" aria-hidden="true"><use href="#tin-lid"/></svg>
+        <svg class="table__front" viewBox="0 0 420 220" aria-hidden="true"><use href="#tin-front"/></svg>
+        <p class="table__count" data-count-text>0 of 7</p>
+      </div>
+      <p class="table__say" data-say aria-live="polite">Pick any card to start.</p>
+      <button class="pop pop--white table__again" type="button" data-again hidden>Empty it and go again</button>
+    </div>
+    <canvas class="play__confetti" data-confetti aria-hidden="true"></canvas>
+  </section>
+
+  <section class="shout">
+    <p class="shout__band">Take the hobby back from scalpers!</p>
+  </section>
+
+  <section class="who">
+    <div class="wrap who__grid">
+      <div>
+        <h2>Who is this for?</h2>
+        <p class="who__all">All ages welcome</p>
+      </div>
+      <ul class="who__list" data-who>
+        <li>Collectors completing a master set</li>
+        <li>Collectors adding to a niche collection</li>
+        <li>Families of all ages</li>
+        <li>Parents finding free gifts</li>
+        <li>Anyone who wants to share a passion for Pokémon</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap why__grid">
+      <div class="why__card"><span class="holo" data-holo><span class="holo__face" data-card="em"></span></span></div>
+      <div>
+        <h2>“People deserve access to the hobbies that bring them joy for free and TCG’s are no exception.”</h2>
+        <p>“We helped people complete master sets, replenish stolen collections, add to their fun collections and find joy in community.”</p>
+        <p class="why__by">Em, barber and founder of Fill Your Tin Day</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="when" id="when" aria-labelledby="when-h">
+    <div class="wrap when__grid">
+      <div>
+        <h2 id="when-h" data-when-title>Saturday, January 16</h2>
+        <p class="when__time" data-when-time>11am to 5pm, open house style. Giveaway winners announced at 5pm.</p>
+        <div class="clock" data-clock role="timer" aria-label="Time until the next Fill Your Tin Day">
+          <p><strong data-c="days">0</strong><span>days</span></p><p><strong data-c="hours">0</strong><span>hours</span></p><p><strong data-c="minutes">0</strong><span>minutes</span></p><p><strong data-c="seconds">0</strong><span>seconds</span></p>
+        </div>
+        <div class="when__cta" data-when-cta>
+          <button class="pop" type="button" data-ics>Add to my calendar</button>
+          <a class="pop pop--white" data-gcal href="#when" target="_blank" rel="noopener">Google Calendar</a>
+        </div>
+      </div>
+      <div class="ticket">
+        <h3>Where</h3>
+        <address>Em’s Classic Barbershop<br>6634 S Broadway, Ste B<br>Centennial, CO 80121</address>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=6634+S+Broadway+Ste+B+Centennial+CO+80121" target="_blank" rel="noopener">Get directions</a>
+        <h3>Bring</h3>
+        <p>Your binders, if you want to trade. The tins are donated and waiting for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="give">
+    <div class="wrap give__in">
+      <div>
+        <h2>Got cards to spare?</h2>
+        <p>The whole day runs on donations. To give cards or accessories, message Em directly on Instagram.</p>
+      </div>
+      <a class="pop" href="https://www.instagram.com/em.the.dank.barber/" target="_blank" rel="noopener">@em.the.dank.barber</a>
+    </div>
+  </section>
+</main>
+
+<footer class="tfoot">
+  <div class="wrap">
+    <a class="tnav__back" href="index.html"><span aria-hidden="true">←</span> Back to the barbershop</a>
+    <p>A community event hosted by Em’s Classic Barbershop. Not affiliated with, sponsored or endorsed by Nintendo or The Pokémon Company. Card art on this page is original. Design concept by Au Designs.</p>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#b92a2a"/><stop offset=".18" stop-color="#ff7a68"/><stop offset=".32" stop-color="#e8483f"/><stop offset=".8" stop-color="#d63a35"/><stop offset="1" stop-color="#8f1d22"/></linearGradient>
+    <linearGradient id="tl" x1="0" x2="1"><stop offset="0" stop-color="#c9d3df"/><stop offset=".2" stop-color="#fff"/><stop offset=".75" stop-color="#e3eaf2"/><stop offset="1" stop-color="#9aa9ba"/></linearGradient>
+    <symbol id="tin-front" viewBox="0 0 420 220">
+      <path d="M14 22h392v160c0 20-12 32-32 32H46c-20 0-32-12-32-32Z" fill="url(#tg)" stroke="#14213d" stroke-width="7"/>
+      <path d="M14 64h392M14 176h392" stroke="#14213d" stroke-width="3" opacity=".35"/>
+      <rect x="6" y="6" width="408" height="26" rx="9" fill="url(#tl)" stroke="#14213d" stroke-width="7"/>
+      <text x="210" y="142" text-anchor="middle" font-family="Bagel Fat One, sans-serif" font-size="66" fill="#ffd84d" stroke="#14213d" stroke-width="12" paint-order="stroke" stroke-linejoin="round">Em’s Tin</text>
+    </symbol>
+    <symbol id="tin-lid" viewBox="0 0 420 70">
+      <path d="M8 62V34C8 16 20 6 40 6h340c20 0 32 10 32 28v28Z" fill="url(#tg)" stroke="#14213d" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M40 24h210" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script type="module" src="js/tin.js"></script>
+</body>
+</html>
